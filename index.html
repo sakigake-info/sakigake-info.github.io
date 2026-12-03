@@ -485,6 +485,34 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
 .pc{align-items:center}
 @media(max-width:720px){.photo b{font-size:26px}}
 </style>
+<style id="compact">
+/* 縦を詰める（試作） */
+.hero{min-height:auto}
+.stage{margin-top:48px;transform:scale(.82);transform-origin:top center;margin-bottom:-120px}
+.sec{padding:80px 0}
+.story{padding:88px 0 96px}
+.story .wrap{grid-template-columns:1fr;gap:36px}
+.story .stick{position:static}
+.story .idx{display:none}
+.feats{grid-template-columns:repeat(2,1fr);gap:18px}
+.fx{min-height:0;padding:30px}
+.fx .vis{transform:scale(.9);transform-origin:left top;margin-bottom:-14px}
+.statsband{padding-bottom:88px}
+.info .itw{max-height:260px;min-height:140px}
+.info .ibd p{-webkit-line-clamp:2}
+@media(max-width:720px){
+  .stage{display:none}
+  .sec,.story{padding:64px 0}
+  .feats,.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+  .feats::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+  .feats>.fx{flex:0 0 84vw;scroll-snap-align:start}
+  .steps>li{flex:0 0 72vw;scroll-snap-align:start;padding:24px}
+  .steps li::before{font-size:44px;margin-bottom:8px}
+  .statsband{padding-bottom:56px}
+  .oni-sit{display:none}
+  .bgrid{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;scroll-snap-type:x mandatory}.bgrid::-webkit-scrollbar{display:none}.bgrid>.bnr{flex:0 0 78vw;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
