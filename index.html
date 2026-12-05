@@ -467,7 +467,8 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
 .logo img{height:34px;width:auto;display:block}.logo .lk{display:none}.hd.lt .logo .lw{display:none}.hd.lt .logo .lk{display:block}
 .b9{position:relative;margin:8px auto 18px;max-width:820px}
 .b9 img{position:relative;width:min(760px,86vw);height:auto;display:block;margin:0 auto}
-.b9 .slash{position:absolute;left:-30vw;right:-30vw;top:72%;height:10px;background:var(--beni);transform:rotate(-4deg);transform-origin:center;animation:slash 1s .5s cubic-bezier(.7,0,.2,1) both}
+.b9 .slash{position:absolute;left:-30vw;right:-30vw;top:72%;height:10px;background:var(--beni);transform:rotate(-4deg);transform-origin:center;clip-path:inset(0 100% 0 0)}
+.b9.play .slash{animation:slash 1s .15s cubic-bezier(.7,0,.2,1) both}
 @keyframes slash{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .hero .kick{font:700 14px/1 var(--jp);letter-spacing:.4em;color:var(--dim);margin:34px 0 26px}
 .hero h1{font:900 clamp(40px,6vw,92px)/1.12 "Zen Old Mincho",serif;letter-spacing:.02em}
@@ -485,6 +486,8 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
 @media(max-width:720px){.photo b{font-size:26px}}
 </style>
 <style id="compact">
+.hero .stage{display:none}
+.bnrs{display:none}
 /* 縦を詰める（試作） */
 .hero{min-height:auto}
 .stage{margin-top:48px;transform:scale(.82);transform-origin:top center;margin-bottom:-120px}
@@ -996,5 +999,15 @@ const SCHEDULE=[
 (function(){var ml=document.getElementById("mon-list");if(!ml)return;var b=document.createElement("button");b.type="button";b.className="donebtn";ml.parentNode.insertBefore(b,ml);
   function up(){var n=ml.querySelectorAll("li.done").length;b.hidden=!n;b.textContent=ml.classList.contains("all")?"終了した来店をたたむ":"終了した来店も見る（"+n+"件）";}
   b.addEventListener("click",function(){ml.classList.toggle("all");up();});new MutationObserver(up).observe(ml,{childList:true});up();})();
-</script></body>
+</script><script>
+/* 朱の一閃：ヒーローが画面に見えたときに毎回走らせる（開いた直後・上に戻ってきたとき・タブに戻ったとき） */
+(function(){const b=document.querySelector('.b9');if(!b)return;let seen=false;
+const play=()=>{b.classList.remove('play');void b.offsetWidth;b.classList.add('play')};
+const vis=()=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+if(!('IntersectionObserver' in window)){b.classList.add('play');return}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.35){if(!document.hidden){play();seen=true}}else if(!e.isIntersecting){seen=false}}),{threshold:[0,.35]}).observe(b);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis()&&!seen){play();seen=true}});
+})();
+</script>
+</body>
 </html>
