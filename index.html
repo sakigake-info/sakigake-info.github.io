@@ -611,7 +611,7 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
           </div>
         </article>
         <article class="pc">
-          <div class="photo"><img class="pimg" src="yuni_card_neko_blue.jpg" alt="魁ゆに" loading="lazy" width="600" height="800"><em>NEW FACE</em></div>
+          <div class="photo"><img class="pimg" src="yuni_chibi_card.jpg" alt="魁ゆに" loading="lazy" width="600" height="800"><em>NEW FACE</em></div>
           <div class="pb">
             <h3>魁ゆに</h3>
             <dl>
@@ -654,7 +654,7 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
           <p class="ph">客層と目的から、出演する演者・インフルエンサーをご提案します。手配だけのご依頼も承ります。</p>
           <div class="vis cast-ui" aria-hidden="true">
             <div class="cu" data-ended="2026-12-31"><div class="top"><span class="av av-img"><img src="yui_chibi.png" alt="" width="40" height="40"></span><div><b>苺ゆい</b><small><a class="xl" href="https://x.com/strawberry_yui_" target="_blank" rel="noopener">@strawberry_yui_</a></small></div></div><div class="chips"><span class="on">来店</span><span class="on">動画</span></div></div>
-            <div class="cu"><div class="top"><span class="av b">ゆ</span><div><b>魁ゆに</b><small><a class="xl" href="https://x.com/sakigake_uni" target="_blank" rel="noopener">@sakigake_uni</a></small></div></div><div class="chips"><span class="on">来店</span><span>NEW</span></div></div>
+            <div class="cu"><div class="top"><span class="av av-img"><img src="yuni_chibi.png" alt="" width="40" height="40"></span><div><b>魁ゆに</b><small><a class="xl" href="https://x.com/sakigake_uni" target="_blank" rel="noopener">@sakigake_uni</a></small></div></div><div class="chips"><span class="on">来店</span><span>NEW</span></div></div>
             <a class="cu cu-open" href="#join" tabindex="-1"><div class="top"><span class="av" style="background:#332E34;color:#fff">＋</span><div><b>次の一人</b><small>募集中</small></div></div><div class="chips"><span>未経験可</span></div></a>
           </div>
           <a class="tlink" href="#contact" data-kind="キャスティング依頼">キャスティングを相談する <span class="ar" aria-hidden="true">→</span></a>
@@ -847,7 +847,7 @@ const SCHEDULE=[
   [["s-visit",past.length],["s-hall",halls]].forEach(([id,n])=>{$(id).dataset.to=n;});$("k-visit").textContent=past.length;$("k-hall").textContent=halls;
   if($("c-yui"))$("c-yui").textContent=yui+"回";if($("t-yui"))$("t-yui").textContent=`来店実績 ${yui}回`;if($("pf-yui"))$("pf-yui").textContent=`来店取材 ${yui}回・${new Set(past.filter(r=>r[2]==="苺ゆい").map(r=>r[1])).size}店舗`;
   // パネル
-  if(up[0]){$("p-k").textContent=up[0][0]===today?"TODAY":"NEXT";$("p-d").innerHTML=`${md(up[0][0])}<small>（${wd(up[0][0])}）</small>`;$("p-h").textContent=up[0][1];$("p-w").textContent=`出演 ${up[0][2]}`;{const a=$("p-av");if(up[0][2]==="苺ゆい"){a.classList.add("av-img");a.innerHTML='<img src="yui_chibi.png" alt="" width="40" height="40">';}else{a.classList.remove("av-img");a.textContent=up[0][2][0];}}}
+  if(up[0]){$("p-k").textContent=up[0][0]===today?"TODAY":"NEXT";$("p-d").innerHTML=`${md(up[0][0])}<small>（${wd(up[0][0])}）</small>`;$("p-h").textContent=up[0][1];$("p-w").textContent=`出演 ${up[0][2]}`;{const a=$("p-av");if(up[0][2]==="苺ゆい"){a.classList.add("av-img");a.innerHTML='<img src="yui_chibi.png" alt="" width="40" height="40">';}else if(up[0][2]==="魁ゆに"){a.classList.add("av-img");a.innerHTML='<img src="yuni_chibi.png" alt="" width="40" height="40">';}else{a.classList.remove("av-img");a.textContent=up[0][2][0];}}}
   else{$("p-k").textContent="OPEN";$("p-d").textContent=`${+today.slice(5,7)}月`;$("p-h").textContent="来店のご相談、受付中";$("p-w").textContent="候補日だけでもどうぞ";$("p-av").classList.remove("av-img");$("p-av").textContent="魁";}
   if(up[0]){const dd=Math.round((Date.parse(up[0][0])-Date.parse(today))/864e5);const pr=past[0]?Math.round((Date.parse(up[0][0])-Date.parse(past[0][0]))/864e5):7;const pct=dd===0?100:Math.max(6,Math.round((1-dd/Math.max(pr,dd))*100));$("p-cd").innerHTML=`<p><span>次の来店まで</span><b>${dd===0?"本日":"あと"+dd+"日"}</b></p><div class="tr2"><i style="width:${pct}%"></i></div>`;}
   // 月別スケジュール（‹ › で月を切り替え）
