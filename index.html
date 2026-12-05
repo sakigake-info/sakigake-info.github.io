@@ -515,8 +515,53 @@ a.xl{color:inherit;text-decoration:underline;text-underline-offset:3px;text-deco
   .bgrid{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;scroll-snap-type:x mandatory}.bgrid::-webkit-scrollbar{display:none}.bgrid>.bnr{flex:0 0 78vw;scroll-snap-align:start}
 }
 </style>
+<style id="intro-css">
+#intro{position:fixed;inset:0;z-index:9999;pointer-events:auto}
+#intro .half{position:absolute;inset:0;background:var(--night);display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+#intro .t{clip-path:polygon(0 0,100% 0,100% calc(var(--cy,50%) - 3.6vw),0 calc(var(--cy,50%) + 3.6vw))}
+#intro .b{clip-path:polygon(0 calc(var(--cy,50%) + 3.6vw),100% calc(var(--cy,50%) - 3.6vw),100% 100%,0 100%)}
+#intro .lg{position:relative;text-align:center}
+#intro .lg img.w{display:block;width:min(680px,84vw);height:auto;margin:0 auto}
+#intro .lg img.n{position:absolute;left:50%;top:50%;width:min(380px,52vw);transform:translate(-50%,-50%);opacity:.12}
+#intro .kk{color:var(--dim);letter-spacing:.3em;font-size:12px;margin-top:18px}
+#intro .sl{position:absolute;left:-10vw;right:-10vw;top:var(--cy,50%);height:10px;margin-top:-5px;background:var(--beni);transform:rotate(-4deg);clip-path:inset(0 100% 0 0);z-index:2;box-shadow:0 0 18px rgba(232,67,77,.7)}
+#intro .hint{position:absolute;left:0;right:0;bottom:6svh;text-align:center;color:#fff;opacity:.7;font-size:11px;letter-spacing:.35em;animation:ih 1.6s ease-in-out infinite}
+#intro .hint i{display:block;margin:8px auto 0;width:1px;height:34px;background:linear-gradient(#fff,transparent)}
+@keyframes ih{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(6px);opacity:.85}}
+#intro.cut .sl{animation:slash .45s cubic-bezier(.7,0,.2,1) both}
+#intro.cut .hint{display:none}
+#intro.go .t{transform:translate(-3vw,-60vh) rotate(-4deg);opacity:0}
+#intro.go .b{transform:translate(3vw,60vh) rotate(-4deg);opacity:0}
+#intro.go .sl{opacity:0;transition:opacity .3s}
+html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none}
+@media(max-width:720px){#intro .sl{height:6px;margin-top:-3px}}
+</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+<div class="half t"><div class="lg"><img class="n" src="neko_bg.png" alt=""><img class="w" src="logo-sakigake-w.png?v=4" alt=""><p class="kk">取材・来店メディア</p></div></div>
+<div class="half b"><div class="lg"><img class="n" src="neko_bg.png" alt=""><img class="w" src="logo-sakigake-w.png?v=4" alt=""><p class="kk">取材・来店メディア</p></div></div>
+<span class="sl"></span><div class="hint">SCROLL<i></i></div>
+</div>
+<script>
+/* 入口：タイトル→スクロール（スワイプ・タップ・キー）で朱の一閃→画面が割れてサイトへ */
+(function(){var o=document.getElementById('intro');if(!o)return;
+if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){o.remove();return}
+var h=document.documentElement;h.classList.add('intro-lock');scrollTo(0,0);
+function pos(){var im=o.querySelector('.t img.w');var r=im.getBoundingClientRect();if(r.height)o.style.setProperty('--cy',(r.top+r.height*.72)+'px')}
+pos();addEventListener('resize',pos);o.querySelector('.t img.w').addEventListener('load',pos);
+var done=false,ty=0;
+function go(){if(done)return;done=true;o.classList.add('cut');
+setTimeout(function(){o.classList.add('go');h.classList.remove('intro-lock')},480);
+setTimeout(function(){o.remove();var b=document.querySelector('.b9');if(b){b.classList.remove('play');void b.offsetWidth;b.classList.add('play')}},1400)}
+addEventListener('wheel',function(e){if(!done){e.preventDefault();if(e.deltaY>0)go()}},{passive:false});
+addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',function(e){if(!done){e.preventDefault();if(ty-e.touches[0].clientY>12)go()}},{passive:false});
+o.addEventListener('click',go);
+addEventListener('keydown',function(e){if(!done&&/^(ArrowDown|PageDown| |Enter|Space)$/.test(e.key)){e.preventDefault();go()}});
+})();
+</script>
+
 <a class="skip" href="#main">本文へ移動</a>
 <script>document.documentElement.classList.add('js')</script>
 <!-- ロゴ（外注のロゴが届いたら、この symbol の中身だけ差し替える） -->
